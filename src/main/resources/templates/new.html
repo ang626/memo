@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>일정 등록</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 700px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+        header h2 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- header -->
+<header class="py-3 text-center bg-primary text-white">
+    <h2>일정 등록</h2>
+</header>
+
+<!-- nav -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">홈</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/memoList">일정 목록</a></li>
+                <li class="nav-item"><a class="nav-link" href="/new">일정 등록</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- main content -->
+<div class="container">
+    <h4 class="text-center text-secondary mb-4">새로운 일정 추가</h4>
+
+    <form method="post" action="/new/confirm">
+        <table class="table table-borderless align-middle">
+            <tbody>
+            <tr>
+                <th class="text-end" style="width: 120px;">제목</th>
+                <td>
+                    <input type="text" class="form-control" name="title" placeholder="제목을 입력하세요" required>
+                </td>
+            </tr>
+            <tr>
+                <th class="text-end">날짜</th>
+                <td>
+                    <input type="date" class="form-control" name="date" required>
+                </td>
+            </tr>
+            <tr>
+                <th class="text-end">설명</th>
+                <td>
+                    <textarea class="form-control" name="content" rows="3" placeholder="일정에 대한 설명을 입력하세요"></textarea>
+                </td>
+            </tr>
+            <tr>
+                <th></th>
+                <td class="text-center">
+                    <button type="submit" class="btn btn-primary me-2">등록</button>
+                    <a href="/memoList" class="btn btn-outline-secondary">취소</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<!-- footer -->
+<footer class="py-3">
+    © 2025 일정 관리 웹
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>
